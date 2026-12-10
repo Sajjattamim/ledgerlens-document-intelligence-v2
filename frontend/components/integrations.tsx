@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import useSWR, { useSWRConfig } from 'swr';
+import useSWR, { SWRConfig, useSWRConfig } from 'swr';
 import { ClipboardCopy, Download, KeyRound, RefreshCw, Workflow } from 'lucide-react';
 import { API, ApiError, request, sendJSON } from '@/lib/api';
 import { datetime, detailHref } from '@/lib/display';
@@ -814,28 +814,23 @@ function EventPreview() {
   );
 }
 
+// Each visit to a cursor owns one cache. Unmounting detaches the previous visit, so a
+// delayed refresh cannot overwrite or satisfy a later visit to the same cursor.
+const inventoryCache = { provider: () => new Map() };
+
 export function Integrations() {
   const [cursors, setCursors] = useState<string[]>([]);
   const cursor = cursors.at(-1);
   const path = cursor ? `${firstPage}&inactive_cursor=${encodeURIComponent(cursor)}` : firstPage;
-  const list = useSWR<KeyList>(path, {
-    keepPreviousData: true,
-    // Re-read expiry from the server instead of classifying keys by the browser's clock.
-    refreshInterval: (data?: KeyList) => (data?.can_manage && data.active_count ? 30_000 : 0),
-  });
-  const historyError =
-    list.data?.can_manage && list.error instanceof ApiError && ![401, 403].includes(list.error.status)
-      ? list.error
-      : undefined;
-  const { mutate } = useSWRConfig();
-  function changePage(next?: string) {
-    setCursors(next ? [...cursors, next] : cursors.slice(0, -1));
-    // Keep the cursor trail, not a growing cache of rows (or stale pre-revocation pages).
-    void mutate(path, undefined, { revalidate: false });
-  }
-  function refresh() {
-    void list.mutate();
-    if (list.data?.can_manage) void mutate(auditPath);
+  const [previous, setPrevious] = useState<KeyList>();
+  function changePage(data: KeyList, next?: string) {
+    // Keep the active register usable on a failed history read; never carry old history rows.
+    setPrevious(
+      data.can_manage
+        ? { ...data, keys: data.keys.slice(0, data.active_count), next_inactive_cursor: null }
+        : data,
+    );
+    setCursors((stack) => (next ? [...stack, next] : stack.slice(0, -1)));
   }
   return (
     <div className="integration-center">
@@ -844,55 +839,96 @@ export function Integrations() {
         connected by this page.
       </Heading>
       <div className="stack">
-        <ConnectionInfo path={list.data?.base_path} />
-        <section className="panel" aria-labelledby="ic-keys">
-          <div className="panel-head">
-            <div>
-              <div className="eyebrow">Machine access</div>
-              <h2 id="ic-keys">Integration keys</h2>
-              <p>Scoped credentials for incoming API requests.</p>
-            </div>
-            <button
-              type="button"
-              className="btn small"
-              disabled={list.isValidating || !list.data}
-              onClick={refresh}
-            >
-              <RefreshCw size={15} aria-hidden="true" />
-              Refresh keys
-            </button>
-          </div>
-          {list.error && !historyError ? (
-            <Problem
-              heading="Could not load integration keys"
-              error={list.error}
-              retry={() => list.mutate()}
-            />
-          ) : !list.data ? (
-            <Loading>Loading integration keys…</Loading>
-          ) : list.data.can_manage ? (
-            <KeyRegister
-              list={list.data}
-              refresh={refresh}
-              page={cursors.length + 1}
-              changePage={changePage}
-              loading={list.isLoading}
-              error={historyError}
-            />
-          ) : (
-            <div className="panel-body">
-              <strong>Key management is restricted</strong>
-              <p>
-                Only a designated integration administrator can issue or revoke keys. You can still
-                inspect the recipes and the event feed.
-              </p>
-            </div>
-          )}
-        </section>
+        <SWRConfig key={path} value={inventoryCache}>
+          <InventoryPage
+            path={path}
+            page={cursors.length + 1}
+            previous={previous}
+            changePage={changePage}
+          />
+        </SWRConfig>
         <RecipeLibrary />
         <EventPreview />
-        {!list.error && list.data?.can_manage && <KeyAudit keys={list.data.keys} />}
       </div>
     </div>
+  );
+}
+
+function InventoryPage({
+  path,
+  page,
+  previous,
+  changePage,
+}: {
+  path: string;
+  page: number;
+  previous?: KeyList;
+  changePage: (data: KeyList, next?: string) => void;
+}) {
+  const list = useSWR<KeyList>(path, {
+    fallbackData: previous,
+    // Re-read expiry from the server instead of classifying keys by the browser's clock.
+    refreshInterval: (data?: KeyList) => (data?.can_manage && data.active_count ? 30_000 : 0),
+  });
+  const historyError =
+    list.data?.can_manage && list.error instanceof ApiError && ![401, 403].includes(list.error.status)
+      ? list.error
+      : undefined;
+  const { mutate } = useSWRConfig();
+  function refresh() {
+    void list.mutate();
+    if (list.data?.can_manage) void mutate(auditPath);
+  }
+  return (
+    <>
+      <ConnectionInfo path={list.data?.base_path} />
+      <section className="panel" aria-labelledby="ic-keys">
+        <div className="panel-head">
+          <div>
+            <div className="eyebrow">Machine access</div>
+            <h2 id="ic-keys">Integration keys</h2>
+            <p>Scoped credentials for incoming API requests.</p>
+          </div>
+          <button
+            type="button"
+            className="btn small"
+            disabled={list.isValidating || !list.data}
+            onClick={refresh}
+          >
+            <RefreshCw size={15} aria-hidden="true" />
+            Refresh keys
+          </button>
+        </div>
+        {list.error && !historyError ? (
+          <Problem
+            heading="Could not load integration keys"
+            error={list.error}
+            retry={() => list.mutate()}
+          />
+        ) : !list.data ? (
+          <Loading>Loading integration keys…</Loading>
+        ) : list.data.can_manage ? (
+          <KeyRegister
+            list={list.data}
+            refresh={refresh}
+            page={page}
+            changePage={(next) => {
+              if (list.data) changePage(list.data, next);
+            }}
+            loading={list.isLoading}
+            error={historyError}
+          />
+        ) : (
+          <div className="panel-body">
+            <strong>Key management is restricted</strong>
+            <p>
+              Only a designated integration administrator can issue or revoke keys. You can still inspect
+              the recipes and the event feed.
+            </p>
+          </div>
+        )}
+      </section>
+      {!list.error && list.data?.can_manage && <KeyAudit keys={list.data.keys} />}
+    </>
   );
 }

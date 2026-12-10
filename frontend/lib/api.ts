@@ -14,6 +14,14 @@ export class ApiError extends Error {
 
 // Browser memory only. The session cookie itself is never available to JS.
 let csrfToken: string | undefined;
+// Explicit logout owns navigation until the old document unloads. A pending activity or
+// data read may receive 401 after the server revokes the cookie but before that navigation.
+let signingOut = false;
+let expiryDuringSignOut = false;
+function redirectExpiredSession() {
+  if (typeof window !== 'undefined' && safeNext(window.location.pathname) === window.location.pathname)
+    window.location.replace(loginHref(window.location.pathname + window.location.search));
+}
 function readToken(session: { csrf_token?: unknown } | null) {
   if (typeof session?.csrf_token !== 'string' || !session.csrf_token)
     throw new ApiError(502, 'Could not verify the workspace session. Please try again.');
@@ -44,8 +52,8 @@ export async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await apiFetch(url, { ...init, headers });
   if (res.status === 401) {
     csrfToken = undefined;
-    if (typeof window !== 'undefined' && safeNext(window.location.pathname) === window.location.pathname)
-      window.location.replace(loginHref(window.location.pathname + window.location.search));
+    if (signingOut) expiryDuringSignOut = true;
+    else redirectExpiredSession();
     throw new ApiError(401, 'Your session has ended. Sign in again.');
   }
   if (res.status === 403 && write) {
@@ -97,6 +105,18 @@ export async function signIn(username: string, password: string) {
   csrfToken = readToken(await res.json().catch(() => null));
 }
 export async function signOut() {
-  await request<void>(`${API}/auth/logout`, { method: 'POST' });
-  csrfToken = undefined;
+  signingOut = true;
+  expiryDuringSignOut = false;
+  try {
+    await request<void>(`${API}/auth/logout`, { method: 'POST' });
+    csrfToken = undefined;
+    expiryDuringSignOut = false;
+  } catch (error) {
+    const expired = expiryDuringSignOut;
+    expiryDuringSignOut = false;
+    signingOut = false;
+    // A failed logout does not prove expiry. Act only if this or a concurrent request saw a 401.
+    if (expired || (error instanceof ApiError && error.status === 401)) redirectExpiredSession();
+    throw error;
+  }
 }
