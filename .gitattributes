@@ -1,0 +1,9 @@
+# These documents and labeled inputs must retain their exact, checksummed bytes.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.tiff binary
+*.xls binary
+*.xlsx binary
+*.mp4 binary
+evaluation/fixtures/**/*.csv -text

@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.next-*/
+.cache/
+.runtime/
+.env*
+!.env.example
+*.tsbuildinfo
+playwright-report/
+test-results/
+coverage/

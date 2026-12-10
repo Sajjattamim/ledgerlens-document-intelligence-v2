@@ -1,0 +1,44 @@
+# n8n: Review binary file intake
+# Manual HTTP recipe, not a native connector or an importable workflow.
+# Required LedgerLens scopes: documents:upload, documents:read, invoices:read
+# 1. Keep the workflow inactive. From a manual test input, pass a binary property to HTTP Request: POST, Form-Data, parameter type n8n Binary File, name files, input data field set to your binary property.
+# 2. Split Out documents; retain each id. Use HTTP Request for status, Switch on status, and a Wait node plus an attempt limit for queued or processing documents.
+# 3. On completed, GET results, Split Out invoices and use Edit Fields for a local preview. Route failed, empty or flagged data to review; do not attach a destination node.
+# Bind ledgerlens_key from a secret store. Never put its value in this file.
+# Replace base with your fixed HTTPS workspace API. Do not follow redirects.
+@base = https://ledgerlens.example.invalid/api/v1
+
+### Check the credential (Bearer only; no browser cookie or CSRF header)
+GET {{base}}/integrations/whoami
+Authorization: Bearer {{ledgerlens_key}}
+Accept: application/json
+
+### Submit the original PDF (202); place an authorized file at ./invoice.pdf first
+POST {{base}}/documents
+Authorization: Bearer {{ledgerlens_key}}
+Content-Type: multipart/form-data; boundary=ledgerlens-example
+
+--ledgerlens-example
+Content-Disposition: form-data; name="files"; filename="invoice.pdf"
+Content-Type: application/pdf
+
+< ./invoice.pdf
+--ledgerlens-example--
+
+### For each documents[].id in the receipt, including duplicate:true
+GET {{base}}/documents/{{document_id}}/status
+Authorization: Bearer {{ledgerlens_key}}
+Accept: application/json
+
+# queued/processing: wait with backoff and a deadline; failed: stop for review.
+# Only fetch results after completed. On timeout keep the ID for a later check.
+
+### Current records; bind document_id from the preceding response
+GET {{base}}/documents/{{document_id}}/results
+Authorization: Bearer {{ledgerlens_key}}
+Accept: application/json
+
+# Iterate invoices[]. Use id as the external ID and version as the revision guard.
+# Preserve nulls and decimal strings. Hold missing results or issues for review.
+# 401: replace invalid/expired/revoked key; 403: check scopes; 429: honor Retry-After.
+# Stop here: no third-party request, payment, email or CRM write.

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "provenance": "synthetic",
+  "families": [
+    {"id":"syn-01","split":"train","labels":["issued by","purchaser","gross amount due"],"cases":[
+      {"fields":["supplier_name","customer_name","total"],"selected":[1,2,3]},
+      {"fields":["customer_name","supplier_name","total"],"selected":[3]},
+      {"fields":["supplier_name","customer_name","subtotal"],"selected":[1,2]},
+      {"fields":["customer_name","supplier_name","subtotal"],"selected":[]}
+    ]},
+    {"id":"syn-02","split":"train","labels":["date of issue","pay no later than","document number"],"cases":[
+      {"fields":["invoice_date","due_date","invoice_number"],"selected":[1,2,3]},
+      {"fields":["due_date","invoice_date","invoice_number"],"selected":[3]},
+      {"fields":["invoice_number","due_date","invoice_date"],"selected":[2]},
+      {"fields":["due_date","invoice_number","invoice_date"],"selected":[]}
+    ]},
+    {"id":"syn-03","split":"train","labels":["net before tax","gross amount due"],"cases":[
+      {"fields":["subtotal","total"],"selected":[1,2]},
+      {"fields":["subtotal","due_date"],"selected":[1]},
+      {"fields":["invoice_number","total"],"selected":[2]},
+      {"fields":["total","subtotal"],"selected":[]}
+    ]},
+    {"id":"syn-04","split":"train","labels":["service provider","buyer","date of issue"],"cases":[
+      {"fields":["supplier_name","customer_name","invoice_date"],"selected":[1,2,3]},
+      {"fields":["customer_name","supplier_name","invoice_date"],"selected":[3]},
+      {"fields":["supplier_name","customer_name","due_date"],"selected":[1,2]},
+      {"fields":["customer_name","supplier_name","due_date"],"selected":[]}
+    ]},
+    {"id":"syn-05","split":"train","labels":["document number"],"cases":[
+      {"fields":["invoice_number"],"selected":[1]},
+      {"fields":["invoice_date"],"selected":[]}
+    ]},
+    {"id":"syn-06","split":"train","labels":["seller","recipient","pay no later than","net before tax"],"cases":[
+      {"fields":["supplier_name","customer_name","due_date","subtotal"],"selected":[1,2,3,4]},
+      {"fields":["customer_name","supplier_name","due_date","subtotal"],"selected":[3,4]},
+      {"fields":["supplier_name","customer_name","invoice_date","total"],"selected":[1,2]},
+      {"fields":["customer_name","supplier_name","invoice_date","total"],"selected":[]}
+    ]},
+    {"id":"syn-07","split":"validation","labels":["purchaser","date of issue","net before tax"],"cases":[
+      {"fields":["customer_name","invoice_date","subtotal"],"selected":[1,2,3]},
+      {"fields":["supplier_name","invoice_date","subtotal"],"selected":[2,3]},
+      {"fields":["customer_name","due_date","total"],"selected":[1]},
+      {"fields":["supplier_name","due_date","total"],"selected":[]}
+    ]},
+    {"id":"syn-08","split":"validation","labels":["service provider","recipient","gross amount due","document number"],"cases":[
+      {"fields":["supplier_name","customer_name","total","invoice_number"],"selected":[1,2,3,4]},
+      {"fields":["customer_name","supplier_name","total","invoice_number"],"selected":[3,4]},
+      {"fields":["supplier_name","customer_name","subtotal","invoice_date"],"selected":[1,2]},
+      {"fields":["customer_name","supplier_name","subtotal","invoice_date"],"selected":[]}
+    ]},
+    {"id":"syn-09","split":"validation","labels":["date of issue"],"cases":[
+      {"fields":["invoice_date"],"selected":[1]},
+      {"fields":["due_date"],"selected":[]}
+    ]},
+    {"id":"syn-10","split":"test","labels":["seller","buyer","net before tax","gross amount due"],"cases":[
+      {"fields":["supplier_name","customer_name","subtotal","total"],"selected":[1,2,3,4]},
+      {"fields":["customer_name","supplier_name","subtotal","total"],"selected":[3,4]},
+      {"fields":["supplier_name","customer_name","total","subtotal"],"selected":[1,2]},
+      {"fields":["customer_name","supplier_name","total","subtotal"],"selected":[]}
+    ]},
+    {"id":"syn-11","split":"test","labels":["issued by","pay no later than","document number"],"cases":[
+      {"fields":["supplier_name","due_date","invoice_number"],"selected":[1,2,3]},
+      {"fields":["customer_name","due_date","invoice_number"],"selected":[2,3]},
+      {"fields":["supplier_name","invoice_date","due_date"],"selected":[1]},
+      {"fields":["customer_name","invoice_date","due_date"],"selected":[]}
+    ]},
+    {"id":"syn-12","split":"test","labels":["recipient"],"cases":[
+      {"fields":["customer_name"],"selected":[1]},
+      {"fields":["supplier_name"],"selected":[]}
+    ]}
+  ]
+}

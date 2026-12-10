@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "pipeline": "local parser + deterministic extractor + validator",
+  "started_utc": "2026-12-10T21:17:34+00:00",
+  "fixture_manifest_sha256": "ae819aff8977aa1be5ff81d9bc8967306c8ab5a58f33b0977489e5b29473fe5e",
+  "cohorts": {
+    "corrupt": {
+      "attempted": 3,
+      "rejected": 3,
+      "unverified_rejections": 0,
+      "unexpected_failures": 0,
+      "unexpectedly_readable": 0,
+      "rejection_rate": 1.0,
+      "p50_s": 0.00012129900278523564,
+      "p95_s": 0.0002462979973643087
+    },
+    "synthetic": {
+      "processing": {
+        "attempted": 16,
+        "succeeded": 16,
+        "failed": 0,
+        "success_rate": 1.0,
+        "failure_rate": 0.0,
+        "pages_yielded": 21,
+        "sum_s": 3.7084759719946305,
+        "p50_s": 0.005660755999997491,
+        "p95_s": 1.0170133379942854,
+        "attempts_per_min": 258.8664473626499,
+        "pages_per_min": 339.762212163478
+      },
+      "quality": {
+        "fields": {
+          "correct": 180,
+          "labeled": 180,
+          "accuracy": 1.0,
+          "present_correct": 176,
+          "present": 176,
+          "present_accuracy": 1.0
+        },
+        "by_field": {
+          "currency": {
+            "correct": 20,
+            "labeled": 20,
+            "accuracy": 1.0,
+            "present_correct": 20,
+            "present": 20,
+            "present_accuracy": 1.0
+          },
+          "customer_name": {
+            "correct": 20,
+            "labeled": 20,
+            "accuracy": 1.0,
+            "present_correct": 19,
+            "present": 19,
+            "present_accuracy": 1.0
+          },
+          "due_date": {
+            "correct": 20,
+            "labeled": 20,
+            "accuracy": 1.0,
+            "present_correct": 19,
+            "present": 19,
+            "present_accuracy": 1.0
+          },
+          "invoice_date": {
+            "correct": 20,
+            "labeled": 20,
+            "accuracy": 1.0,
+            "present_correct": 20,
+            "present": 20,
+            "present_accuracy": 1.0
+          },
+          "invoice_number": {
+            "correct": 20,
+            "labeled": 20,
+            "accuracy": 1.0,
+            "present_correct": 19,
+            "present": 19,
+            "present_accuracy": 1.0
+          },
+          "subtotal": {
+            "correct": 20,
+            "labeled": 20,
+            "accuracy": 1.0,
+            "present_correct": 20,
+            "present": 20,
+            "present_accuracy": 1.0
+          },
+          "supplier_name": {
+            "correct": 20,
+            "labeled": 20,
+            "accuracy": 1.0,
+            "present_correct": 20,
+            "present": 20,
+            "present_accuracy": 1.0
+          },
+          "tax": {
+            "correct": 20,
+            "labeled": 20,
+            "accuracy": 1.0,
+            "present_correct": 19,
+            "present": 19,
+            "present_accuracy": 1.0
+          },
+          "total": {
+            "correct": 20,
+            "labeled": 20,
+            "accuracy": 1.0,
+            "present_correct": 20,
+            "present": 20,
+            "present_accuracy": 1.0
+          }
+        },
+        "absences": {
+          "labeled": 4,
+          "correct_abstentions": 4,
+          "unsupported_values": 0,
+          "no_record": 0,
+          "abstention_rate": 1.0,
+          "unsupported_rate": 0.0
+        },
+        "documents": {
+          "exact": 16,
+          "labeled": 16,
+          "exact_rate": 1.0
+        },
+        "invoices": {
+          "expected": 20,
+          "predicted": 20,
+          "missed": 0,
+          "extra": 0,
+          "exact": 20,
+          "exact_rate": 1.0
+        },
+        "line_items": {
+          "true_positive": 19,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "review": {
+          "true_positive": 3,
+          "false_positive": 0,
+          "false_negative": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "true_negative": 17,
+          "unobserved_negative": 0
+        }
+      }
+    }
+  },
+  "pair_exact_rate": 1.0,
+  "seed": 42117,
+  "scope": "Offline, generated synthetic fixtures and intentionally corrupt controls only; not customer data or a hosted-model benchmark."
+}

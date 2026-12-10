@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "workload": "fictional native PDF, authenticated upload through results",
+  "pages_requested": 1000,
+  "timeout_s_total": 240,
+  "ok": true,
+  "started_utc": "2026-12-10T03:40:40+00:00",
+  "suite_wall_s": 12.22355719999905,
+  "phase": "complete",
+  "environment": {
+    "python": "3.12.3",
+    "os": "Linux",
+    "kernel": "7.0.0-1020-azure",
+    "arch": "x86_64",
+    "cpu_affinity_count": 2,
+    "sqlite": "3.45.1",
+    "packages": {
+      "reportlab": "4.5.1",
+      "pypdfium2": "5.15.2",
+      "sqlalchemy": "2.0.59",
+      "fastapi": "0.166.0",
+      "starlette": "1.10.0"
+    },
+    "backend_source_sha256": "3e3e03cc8eebabfb57d0e2cc32089c9f6aa1381303385ab873be34cbc88b9959",
+    "benchmark_sha256": "42f0d73c3a2b3e73de7909705db95c8f6b44d19a3245912fa11d40d48c9cc7a0",
+    "transport": "in-process ASGI",
+    "database": "private file-backed SQLite (WAL)",
+    "llm_enabled": false,
+    "semantic_enabled": false,
+    "omp_thread_limit": 1,
+    "network_guard": "Python audit hook denies network sockets, DNS and connects in driver and workers",
+    "rss_metric": "ru_maxrss, RUSAGE_SELF in MiB; per-process lifetime high-water marks, not additive"
+  },
+  "workflow": {
+    "timing_s": {
+      "generation": 0.6511583989995415,
+      "upload": 0.04385684999942896,
+      "worker_process_wall": 3.0895175670011668,
+      "worker_run_one": 2.1759311740024714,
+      "upload_to_status": 3.143157694998081,
+      "status_and_results_get": 0.26205229300103383,
+      "upload_to_results": 3.396184416000324,
+      "keyword_search": 0.048051383997517405,
+      "verification_including_search": 0.08805330299946945
+    },
+    "input_sha256": "1deeeb35a58918125f2d0578080ce9ad02ff09b85202504b66afe493378a2c04",
+    "input_bytes": 595460,
+    "upload_http": 202,
+    "queued_status": "queued",
+    "worker_peak_rss_mib": 88.5078125,
+    "terminal_status": "completed",
+    "attempts": 1,
+    "pages_done": 1000,
+    "invoice_count": 100,
+    "needs_review": true,
+    "pages_per_s": 294.44808570722347,
+    "pages_verified": 1000,
+    "page_methods": {
+      "native": 1000
+    },
+    "ocr_pages": 0,
+    "embedded_pages": 0,
+    "invoices_verified": 100,
+    "line_items_verified": 1000,
+    "findings": {
+      "total_mismatch": 1
+    },
+    "invoice_methods": {
+      "deterministic": 100
+    },
+    "events": [
+      "queued",
+      "parsing",
+      "extracting",
+      "validating",
+      "completed"
+    ],
+    "event_interval_s": {
+      "queued_to_parsing": 0.752,
+      "parsing_to_extracting": 1.672,
+      "extracting_to_validating": 0.422,
+      "validating_to_completed": 0.065
+    },
+    "keyword_hit_page": 1000,
+    "api_driver_peak_rss_mib": 85.83203125
+  },
+  "recovery": {
+    "executed": true,
+    "pages_requested": 23,
+    "timing_s": {
+      "generation": 0.014450114998908248,
+      "upload": 0.024882798999897204,
+      "interrupted_process_wall": 0.8153795100006391,
+      "lease_wait": 2.9853111390002596,
+      "worker_process_wall": 1.1139175959979184,
+      "worker_run_one": 0.16074468399892794,
+      "upload_to_status": 4.9593270030018175,
+      "status_and_results_get": 0.014042112001334317,
+      "upload_to_results": 4.967833471000631,
+      "keyword_search": 0.013127905000146711,
+      "verification_including_search": 0.027037216001190245
+    },
+    "input_sha256": "451658e2e7e4ad3fc1adf1b4d18bcab607fcef5067eee167238468d6775b5628",
+    "input_bytes": 14493,
+    "upload_http": 202,
+    "queued_status": "queued",
+    "interruption": {
+      "exit_code": 75,
+      "status": "processing",
+      "attempts": 1,
+      "committed_pages": 11,
+      "terminal_invoice_rows": 0,
+      "lease_seconds": 3
+    },
+    "worker_peak_rss_mib": 95.4375,
+    "terminal_status": "completed",
+    "attempts": 2,
+    "pages_done": 23,
+    "invoice_count": 3,
+    "needs_review": true,
+    "pages_verified": 23,
+    "page_methods": {
+      "native": 23
+    },
+    "ocr_pages": 0,
+    "embedded_pages": 0,
+    "invoices_verified": 3,
+    "line_items_verified": 23,
+    "findings": {
+      "total_mismatch": 1
+    },
+    "invoice_methods": {
+      "deterministic": 3
+    },
+    "preserved_prefix_rows": 11,
+    "resume_parser_start": 12,
+    "resume_pages_yielded": 12,
+    "events": [
+      "queued",
+      "parsing",
+      "parsing",
+      "extracting",
+      "validating",
+      "completed"
+    ],
+    "event_interval_s": {
+      "queued_to_parsing": 0.78,
+      "parsing_to_parsing": 3.836,
+      "parsing_to_extracting": 0.052,
+      "extracting_to_validating": 0.074,
+      "validating_to_completed": 0.017
+    },
+    "keyword_hit_page": 23,
+    "api_driver_peak_rss_mib": 95.4375
+  }
+}

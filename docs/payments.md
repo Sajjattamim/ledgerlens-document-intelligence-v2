@@ -1,0 +1,5 @@
+# What can and cannot be paid here
+
+LedgerLens extracts and reconciles bills. It has no payment processor, balance inquiry, settlement webhook, credit-card form or automatic payment submission. The operator can follow a fixed official AT&T guest payment URL when an extracted or corrected supplier is recognized. The link contains no bill identifiers, amounts or credentials. No payment state changes inside LedgerLens when following it. Complete any actual payment on the carrier's authenticated site, after checking the actual subscriber and payable balance (including whether AutoPay is already scheduled).
+
+For integrated bill payment, first identify the actual country, biller, authorized collections or bill-payment provider, and the operator approval policy. Use the provider's merchant sandbox, explicit payee and amount confirmation, isolated least-privilege service credentials, idempotency keys, signed callbacks, and settlement reconciliation. A hosted checkout that collects money for the team is not by itself a carrier bill-payment rail.

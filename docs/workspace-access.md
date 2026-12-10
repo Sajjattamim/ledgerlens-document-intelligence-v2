@@ -1,0 +1,7 @@
+# Workspace accounts
+
+The homepage and login are public; the dashboard and invoice APIs require per-person accounts. For a fresh Compose workspace, create one with `docker compose run --rm api python -m ledgerlens.accounts reviewer`; enter the passphrase privately. A reviewer can open the queue, inspect source evidence, search and reconcile. All reviewers share one workspace. This is not a per-customer authorization boundary.
+
+The API verifies its host-only Secure, HttpOnly, SameSite session cookie on each access. Sessions expire after 30 minutes idle or eight hours total. Polling data does not renew idle time. Session writes require the application's origin and its CSRF token. Signing out revokes the server session; rotating an account's password invalidates its prior sessions. Newly issued machine credentials carry explicit scopes, expire and can be revoked. They are not substitutes for a signed-in administrator.
+
+Set `LEDGERLENS_INTEGRATION_ADMINS` in the API service environment to a comma-separated list of *existing* accounts intended to administer the workspace. Recreate the API to apply a changed environment. Administrators can manage inbound keys and download the verified synthetic training package. With no designation, no account gets that privilege. Do not embed passwords, active machine keys, reviewer sessions or provider keys in the frontend. See [integration access](integrations.md) and [private originals](originals.md).

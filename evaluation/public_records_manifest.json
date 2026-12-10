@@ -1,0 +1,41 @@
+{
+  "label_policy": "Only independently checked invoice-level net, VAT and total are adjudicated. Money labels were read from the rendered summary regions of the pinned PDF using a separate local OCR pass. Keys not listed are not scored. Register rows are disclosures, not invoice records. No binaries or row data are distributed.",
+  "documents": [
+    {
+      "id": "dover-foi-invoices", "publisher": "Dover District Council", "kind": "mixed FOI packet", "path": "dover-foi-invoices.pdf",
+      "url": "https://www.dover.gov.uk/Corporate-Information/Freedom-of-Information/Freedom-of-information-Disclosure-Log/Responses/Attachments/FI15749-Spending-at-Local-Government-Conference-2023-and-2024.pdf",
+      "bytes": 722858, "sha256": "ff2255cb5ae3f58f8d3e39edcdd149a4303edd93389fdc1e48dfbc018f09457d",
+      "pages": 10, "search": "Total Net Amount", "hit_page": 7,
+      "labels": [
+        {"page": 7, "subtotal": "1087.50", "tax": "217.50", "total": "1305.00"},
+        {"page": 8, "subtotal": "817.50", "tax": "163.50", "total": "981.00"},
+        {"page": 9, "subtotal": "1667.70", "tax": "333.54", "total": "2001.24"},
+        {"page": 10, "subtotal": "1701.00", "tax": "340.20", "total": "2041.20"}
+      ]
+    },
+    {
+      "id": "hereford-register", "publisher": "Hereford City Council", "kind": "spending register", "path": "hereford-register.pdf",
+      "url": "https://herefordcitycouncil.gov.uk/wp-content/uploads/2023/12/Payments-over-500-Oct-23.pdf",
+      "bytes": 32402, "sha256": "b7a693a3b81c68d81a0f40e0d4e5f81220fa87deaf577a7a217d4f527b8506d9",
+      "pages": 1, "search": "paid between", "hit_page": 1, "labels": []
+    },
+    {
+      "id": "woodbridge-register", "publisher": "Woodbridge Town Council", "kind": "spending register", "path": "woodbridge-register.pdf",
+      "url": "https://woodbridge-suffolk.gov.uk/site/assets/files/2371/agenda_item_6_i_expenditure_totalling_over_500_january_2025.pdf",
+      "bytes": 115701, "sha256": "00bf26885cf95806ca12ffd6e395a770b090032aecfd91324374d9ce78c8e25e",
+      "pages": 1, "search": "Nominal Code", "hit_page": 1, "labels": []
+    },
+    {
+      "id": "oxford-register", "publisher": "Oxford City Council", "kind": "spending register", "path": "oxford-register.csv",
+      "url": "https://www.oxford.gov.uk/downloads/file/3691/expenditure-over-500---01012025---31032025",
+      "bytes": 854954, "sha256": "838db40ba7b4594fece71b30e871ce03674473fb759b3eee8caf3baf26c7a75f",
+      "pages": 60, "rows": 5974, "search": "Type of Expenditure", "hit_page": 1, "labels": []
+    },
+    {
+      "id": "bradford-spend", "publisher": "City of Bradford Metropolitan District Council", "kind": "spending register", "path": "bradford-spend.xlsx",
+      "url": "https://datahub.bradford.gov.uk/opendata/500payments/Data%2003.2026%20to%2003.2026.xlsx",
+      "bytes": 703525, "sha256": "651e52b1a0baf122c64ad5e53651b9389c626b903075bb1cd4b6f6aad0fd0fd8",
+      "pages": 118, "rows": 11725, "search": "Irrecoverable VAT", "hit_page": 1, "labels": []
+    }
+  ]
+}

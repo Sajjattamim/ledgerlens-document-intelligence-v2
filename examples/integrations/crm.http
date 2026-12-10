@@ -1,0 +1,34 @@
+# CRM: Prepare an invoice upsert
+# Manual HTTP recipe, not a native connector or an importable workflow.
+# Required LedgerLens scopes: events:read, invoices:read
+# 1. Poll on a schedule. For a completed or corrected event, use its document_id to read the current invoices. Other stages need no CRM action.
+# 2. Map each invoice.id to a unique external ID, version to the source revision, and fields.invoice_number, supplier_name, currency and total to your staging fields.
+# 3. Hold empty results or invoices with issues for review. Preview the upsert locally; a reviewed destination mapping and a separate CRM credential are required before enabling writes.
+# Bind ledgerlens_key from a secret store. Never put its value in this file.
+# Replace base with your fixed HTTPS workspace API. Do not follow redirects.
+@base = https://ledgerlens.example.invalid/api/v1
+@after = 0
+
+### Check the credential (Bearer only; no browser cookie or CSRF header)
+GET {{base}}/integrations/whoami
+Authorization: Bearer {{ledgerlens_key}}
+Accept: application/json
+
+### Poll from the last committed delivery cursor (0 starts at the beginning)
+GET {{base}}/integrations/events?after={{after}}&limit=100
+Authorization: Bearer {{ledgerlens_key}}
+Accept: application/json
+
+# For completed or corrected events, bind document_id from events[].document_id.
+# Process every event in order, then persist next_cursor. Drain while has_more;
+# on failure keep the old cursor. Replays must not create a second destination record.
+
+### Current records; bind document_id from the preceding response
+GET {{base}}/documents/{{document_id}}/results
+Authorization: Bearer {{ledgerlens_key}}
+Accept: application/json
+
+# Iterate invoices[]. Use id as the external ID and version as the revision guard.
+# Preserve nulls and decimal strings. Hold missing results or issues for review.
+# 401: replace invalid/expired/revoked key; 403: check scopes; 429: honor Retry-After.
+# Stop here: no third-party request, payment, email or CRM write.

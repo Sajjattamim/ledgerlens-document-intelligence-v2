@@ -1,0 +1,9 @@
+# Apply only after DNS is verified and the server's existing proxy/ports have been checked.
+services:
+  api:
+    environment:
+      LEDGERLENS_ORIGIN: https://${LEDGERLENS_HOST:?Set the actual team hostname}
+  gateway:
+    environment:
+      LEDGERLENS_SITE: ${LEDGERLENS_HOST:?Set the actual team hostname}
+    ports: !override ['80:80', '443:443', '443:443/udp']

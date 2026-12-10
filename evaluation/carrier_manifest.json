@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "source": "AT&T public wireless billing examples; no third-party binaries are distributed.",
+  "label_policy": "Manual transcription from rendered pages of these exact pinned PDFs. Page numbers below are physical, 1-based PDF pages. A null denotes an explicitly masked or unavailable value, not a zero. Unlisted fields are unscored. Customer placeholders, account numbers, advertising prices and combined fees/taxes are not invoice fields. A dollar sign alone does not specify a currency code.",
+  "documents": [
+    {
+      "id": "att-wireless-guide",
+      "cohort": "carrier",
+      "layout": "annotated-wireless-bill",
+      "path": "att-wireless-guide.pdf",
+      "publisher": "AT&T",
+      "url": "https://www.att.com/idpassets/images/support/pdf/Wireless-Sample-Bill-Guide1.pdf",
+      "sha256": "914c27f1894d289214d835372f2e737a48f87a49a3c402c184f114166a7b685f",
+      "size_bytes": 1211946,
+      "pages": 6,
+      "invoices": [{"fields": {"supplier_name": "AT&T Mobility", "invoice_date": null, "total": "195.69"}, "accepted_alternatives": {"supplier_name": ["AT&T Mobility, LLC"]}}],
+      "evidence": {
+        "supplier_name": {"page": 1, "location": "Remittance payee", "alternatives": [{"page": 6, "location": "Legal supplier identification"}]},
+        "invoice_date": {"page": 1, "location": "Issue-date label; full year is masked"},
+        "total": {"page": 3, "location": "Amount-due box, not the earlier balance or a current-cycle charge"}
+      }
+    },
+    {
+      "id": "att-wireless-sample",
+      "cohort": "carrier",
+      "layout": "legacy-annotated-wireless-bill",
+      "path": "att-wireless-sample.pdf",
+      "publisher": "AT&T",
+      "url": "https://www.att.com/support_media/images/pdf/phone/Wireless_Bill_Sample.pdf",
+      "sha256": "9d4f165e324a2ce8694cf931d2b0c55f653929a98431b3f0caa4de4684541c4b",
+      "size_bytes": 1493918,
+      "pages": 5,
+      "invoices": [{"fields": {"supplier_name": "AT&T Mobility", "invoice_date": null, "due_date": "2010-07-06", "total": null}}],
+      "evidence": {
+        "supplier_name": {"page": 1, "location": "Remittance payee"},
+        "invoice_date": {"page": 1, "location": "Statement period; the year is masked"},
+        "due_date": {"page": 1, "location": "Deadline printed below the current-charge summary"},
+        "total": {"page": 1, "location": "Masked amount-due box; a balance elsewhere is not the amount due"}
+      }
+    }
+  ]
+}

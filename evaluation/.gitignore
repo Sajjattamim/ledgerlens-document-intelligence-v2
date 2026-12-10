@@ -1,0 +1,6 @@
+__pycache__/
+# Never check in third-party downloads, local reports, or a stress-test PDF.
+att-wireless-guide.pdf
+att-wireless-sample.pdf
+cache/
+runs/

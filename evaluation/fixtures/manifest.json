@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "seed": 42117,
+  "documents": [
+    {
+      "id": "demo-pdf",
+      "cohort": "synthetic",
+      "layout": "native",
+      "path": "demo/service-invoice.pdf",
+      "sha256": "48f7093f8d6a882afe9b949c4056760c29e86967e59e180b25788b02fca79143",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-DEMO-2407",
+            "invoice_date": "2025-07-18",
+            "supplier_name": "Copper Example Telecom",
+            "customer_name": "Cedar Example Studio",
+            "subtotal": "100.00",
+            "tax": "8.00",
+            "total": "108.00",
+            "currency": "USD",
+            "due_date": "2025-08-17"
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "amount": "100.00"
+            }
+          ],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "demo-ledger",
+      "cohort": "synthetic",
+      "layout": "register",
+      "path": "demo/service-register.xlsx",
+      "sha256": "d656ee859aefc116f78f784c67746f0cfabaaec0775c0c15201d4dfd2589dbe5",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-DEMO-2407",
+            "invoice_date": "2025-07-18",
+            "supplier_name": "Copper Example Telecom",
+            "customer_name": "Cedar Example Studio",
+            "subtotal": "100.00",
+            "tax": "13.00",
+            "total": "113.00",
+            "currency": "USD",
+            "due_date": "2025-08-17"
+          },
+          "line_items": [],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "demo-revision",
+      "cohort": "synthetic",
+      "layout": "revised",
+      "path": "documents/service-revision.pdf",
+      "sha256": "e1312ccca497142b8fa3db8e3a2c22efec0cb5feabd42265f8bc995d506e698b",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-DEMO-2407",
+            "invoice_date": "2025-07-18",
+            "supplier_name": "Copper Example Telecom",
+            "customer_name": "Cedar Example Studio",
+            "subtotal": "100.00",
+            "tax": "13.00",
+            "total": "113.00",
+            "currency": "USD",
+            "due_date": "2025-08-17"
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "amount": "100.00"
+            }
+          ],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "demo-copy",
+      "cohort": "synthetic",
+      "layout": "alternate",
+      "path": "documents/service-copy.pdf",
+      "sha256": "9e1941183bee2be143971dcbbd67ba931a3fe67de95bfe993563c7306bc91281",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-DEMO-2407",
+            "invoice_date": "2025-07-18",
+            "supplier_name": "Copper Example Telecom",
+            "customer_name": "Cedar Example Studio",
+            "subtotal": "100.00",
+            "tax": "8.00",
+            "total": "108.00",
+            "currency": "USD",
+            "due_date": "2025-08-17"
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "amount": "100.00"
+            }
+          ],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "service-statement",
+      "cohort": "synthetic",
+      "layout": "continuation",
+      "path": "documents/service-statement.pdf",
+      "sha256": "853c1699448c3d8c79e4ae1656e95c15a5bc535d146221b57e4a8f393d90d578",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-001-21313",
+            "invoice_date": "2025-01-25",
+            "supplier_name": "Juniper Sample Networks",
+            "customer_name": "Sample Harbor Works",
+            "subtotal": "152.39",
+            "tax": "11.43",
+            "total": "163.82",
+            "currency": "EUR",
+            "due_date": "2025-02-24"
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "1",
+              "unit_price": "90.78",
+              "amount": "90.78"
+            },
+            {
+              "description": "Access circuit",
+              "quantity": "1",
+              "unit_price": "61.61",
+              "amount": "61.61"
+            }
+          ],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "cohort": "synthetic",
+      "layout": "scan",
+      "path": "documents/scan.pdf",
+      "sha256": "7b0de6bc82cf83caf1bd7fdb28df7071984f9d6a0fed9805d92c06ff8400f5e5",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-002-47134",
+            "invoice_date": "2025-06-26",
+            "supplier_name": "Kite Demo Services",
+            "customer_name": "Orchid Demo Office",
+            "subtotal": "368.00",
+            "tax": "27.60",
+            "total": "395.60",
+            "currency": "GBP",
+            "due_date": "2025-07-26"
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "4",
+              "unit_price": "86.67",
+              "amount": "346.68"
+            },
+            {
+              "description": "Access circuit",
+              "quantity": "2",
+              "unit_price": "10.66",
+              "amount": "21.32"
+            }
+          ],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "cohort": "synthetic",
+      "layout": "hybrid",
+      "path": "documents/mixed.pdf",
+      "sha256": "9715ac6a6a4cef8dd4d2aa79918dada742e77b64b8442c51d851cfb6bc86535e",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-003-81706",
+            "invoice_date": "2025-10-15",
+            "supplier_name": "Copper Example Telecom",
+            "customer_name": "Cedar Example Studio",
+            "subtotal": "267.11",
+            "tax": "20.03",
+            "total": "287.14",
+            "currency": "USD",
+            "due_date": "2025-11-14"
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "1",
+              "unit_price": "93.93",
+              "amount": "93.93"
+            },
+            {
+              "description": "Access circuit",
+              "quantity": "2",
+              "unit_price": "86.59",
+              "amount": "173.18"
+            }
+          ],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "photocopy",
+      "cohort": "synthetic",
+      "layout": "low-contrast",
+      "path": "documents/photocopy.jpg",
+      "sha256": "5624e24913f841adb8b03561a0702ff9a0d0860bf96377d2c8699fb99d8569ba",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-004-88314",
+            "invoice_date": "2025-09-10",
+            "supplier_name": "Juniper Sample Networks",
+            "customer_name": "Sample Harbor Works",
+            "subtotal": "559.54",
+            "tax": "41.97",
+            "total": "601.51",
+            "currency": "EUR",
+            "due_date": "2025-10-10"
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "3",
+              "unit_price": "64.94",
+              "amount": "194.82"
+            },
+            {
+              "description": "Access circuit",
+              "quantity": "4",
+              "unit_price": "91.18",
+              "amount": "364.72"
+            }
+          ],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "cohort": "synthetic",
+      "layout": "receipt",
+      "path": "documents/receipt.png",
+      "sha256": "6b9a81a66b5b385330a47dc7c41fb704ddf62a540928ccb248fecd7520dcdf18",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": null,
+            "invoice_date": "2025-06-28",
+            "supplier_name": "Kite Demo Services",
+            "customer_name": null,
+            "subtotal": "66.97",
+            "tax": "5.02",
+            "total": "71.99",
+            "currency": "GBP",
+            "due_date": null
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "2",
+              "unit_price": "28.92",
+              "amount": "57.84"
+            },
+            {
+              "description": "Access circuit",
+              "quantity": "1",
+              "unit_price": "9.13",
+              "amount": "9.13"
+            }
+          ],
+          "review_reasons": [
+            "missing:invoice_number",
+            "missing:customer_name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fax",
+      "cohort": "synthetic",
+      "layout": "two-frame",
+      "path": "documents/fax.tiff",
+      "sha256": "c5dfab6f0f42acbd981263ff6b8bfef7d74b50a443b79ba80c9557befe8fa765",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-006-73304",
+            "invoice_date": "2025-03-28",
+            "supplier_name": "Copper Example Telecom",
+            "customer_name": "Cedar Example Studio",
+            "subtotal": "256.92",
+            "tax": "19.27",
+            "total": "276.19",
+            "currency": "USD",
+            "due_date": "2025-04-27"
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "3",
+              "unit_price": "71.46",
+              "amount": "214.38"
+            },
+            {
+              "description": "Access circuit",
+              "quantity": "2",
+              "unit_price": "21.27",
+              "amount": "42.54"
+            }
+          ],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "arithmetic-review",
+      "cohort": "synthetic",
+      "layout": "arithmetic",
+      "path": "documents/arithmetic-review.pdf",
+      "sha256": "520300862d17c2013fe2f601503bcee89c5ef289a8736c8629b647e6491c257f",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-007-10844",
+            "invoice_date": "2025-06-06",
+            "supplier_name": "Juniper Sample Networks",
+            "customer_name": "Sample Harbor Works",
+            "subtotal": "88.94",
+            "tax": "6.67",
+            "total": "102.75",
+            "currency": "EUR",
+            "due_date": "2025-07-06"
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "2",
+              "unit_price": "8.38",
+              "amount": "16.76"
+            },
+            {
+              "description": "Access circuit",
+              "quantity": "2",
+              "unit_price": "36.09",
+              "amount": "72.18"
+            }
+          ],
+          "review_reasons": [
+            "total_mismatch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-tax",
+      "cohort": "synthetic",
+      "layout": "omitted",
+      "path": "documents/missing-tax.pdf",
+      "sha256": "f80e79acbc5c829d6debab3658925051c2114aebe23b112e85253d788c38a5d9",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-008-30257",
+            "invoice_date": "2025-11-22",
+            "supplier_name": "Kite Demo Services",
+            "customer_name": "Orchid Demo Office",
+            "subtotal": "90.65",
+            "tax": null,
+            "total": "97.45",
+            "currency": "GBP",
+            "due_date": "2025-12-22"
+          },
+          "line_items": [
+            {
+              "description": "Network service",
+              "quantity": "4",
+              "unit_price": "14.42",
+              "amount": "57.68"
+            },
+            {
+              "description": "Access circuit",
+              "quantity": "3",
+              "unit_price": "10.99",
+              "amount": "32.97"
+            }
+          ],
+          "review_reasons": [
+            "missing:tax"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legacy-register",
+      "cohort": "synthetic",
+      "layout": "legacy",
+      "path": "documents/legacy-register.xls",
+      "sha256": "7155951fb48f93f56791d2d747ff7637ab30f538670ce135929d661a673c0db3",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-009-79136",
+            "invoice_date": "2025-08-07",
+            "supplier_name": "Copper Example Telecom",
+            "customer_name": "Cedar Example Studio",
+            "subtotal": "102.37",
+            "tax": "7.68",
+            "total": "110.05",
+            "currency": "USD",
+            "due_date": "2025-09-06"
+          },
+          "line_items": [],
+          "review_reasons": []
+        },
+        {
+          "fields": {
+            "invoice_number": "SYN-109-66089",
+            "invoice_date": "2025-08-06",
+            "supplier_name": "Juniper Sample Networks",
+            "customer_name": "Sample Harbor Works",
+            "subtotal": "556.32",
+            "tax": "0.00",
+            "total": "556.32",
+            "currency": "EUR",
+            "due_date": "2025-09-05"
+          },
+          "line_items": [],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "regional-register",
+      "cohort": "synthetic",
+      "layout": "multi-sheet",
+      "path": "documents/regional-register.xlsx",
+      "sha256": "4af559344bad03dee32e1f33998c3863618e187d21310525f1e0f6a1233a709c",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-010-53469",
+            "invoice_date": "2025-08-07",
+            "supplier_name": "Juniper Sample Networks",
+            "customer_name": "Sample Harbor Works",
+            "subtotal": "357.69",
+            "tax": "26.83",
+            "total": "384.52",
+            "currency": "EUR",
+            "due_date": "2025-09-06"
+          },
+          "line_items": [],
+          "review_reasons": []
+        },
+        {
+          "fields": {
+            "invoice_number": "SYN-110-55830",
+            "invoice_date": "2025-10-20",
+            "supplier_name": "Kite Demo Services",
+            "customer_name": "Orchid Demo Office",
+            "subtotal": "195.00",
+            "tax": "14.63",
+            "total": "209.63",
+            "currency": "GBP",
+            "due_date": "2025-11-19"
+          },
+          "line_items": [],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "flat-register",
+      "cohort": "synthetic",
+      "layout": "flat",
+      "path": "documents/flat-register.csv",
+      "sha256": "923259a94685a9668b6ef1d14ed50fcc944855504f0678810b6992eeabb2460a",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-011-19856",
+            "invoice_date": "2025-04-29",
+            "supplier_name": "Kite Demo Services",
+            "customer_name": "Orchid Demo Office",
+            "subtotal": "84.19",
+            "tax": "6.31",
+            "total": "90.50",
+            "currency": "GBP",
+            "due_date": "2025-05-29"
+          },
+          "line_items": [],
+          "review_reasons": []
+        },
+        {
+          "fields": {
+            "invoice_number": "SYN-111-58256",
+            "invoice_date": "2025-05-28",
+            "supplier_name": "Copper Example Telecom",
+            "customer_name": "Cedar Example Studio",
+            "subtotal": "239.28",
+            "tax": "17.95",
+            "total": "257.23",
+            "currency": "USD",
+            "due_date": "2025-06-27"
+          },
+          "line_items": [],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "cohort": "synthetic",
+      "layout": "semicolon-bom",
+      "path": "documents/export.csv",
+      "sha256": "e413c8ad91a57df58ab927cc440c061af530a88d63735c1b271b9f5b407323b4",
+      "invoices": [
+        {
+          "fields": {
+            "invoice_number": "SYN-012-96367",
+            "invoice_date": "2025-05-05",
+            "supplier_name": "Copper Example Telecom",
+            "customer_name": "Example, North; Division",
+            "subtotal": "215.02",
+            "tax": "16.13",
+            "total": "231.15",
+            "currency": "USD",
+            "due_date": "2025-06-04"
+          },
+          "line_items": [],
+          "review_reasons": []
+        },
+        {
+          "fields": {
+            "invoice_number": "SYN-112-26572",
+            "invoice_date": "2025-09-20",
+            "supplier_name": "Juniper Sample Networks",
+            "customer_name": "Sample Harbor Works",
+            "subtotal": "530.22",
+            "tax": "39.77",
+            "total": "569.99",
+            "currency": "EUR",
+            "due_date": "2025-10-20"
+          },
+          "line_items": [],
+          "review_reasons": []
+        }
+      ]
+    },
+    {
+      "id": "incomplete-pdf",
+      "cohort": "corrupt",
+      "layout": "truncated-header",
+      "path": "corrupt/incomplete.pdf",
+      "sha256": "d13eda0be6d4cb5f9fc68a2ddb688c35c9717e6f9e833032b265d831d2a13ba6",
+      "invoices": []
+    },
+    {
+      "id": "incomplete-xlsx",
+      "cohort": "corrupt",
+      "layout": "truncated-header",
+      "path": "corrupt/incomplete.xlsx",
+      "sha256": "a706d91b88fc9a0ee04c0006bdb1553611f6c069bdf83208ab507f311e35aacd",
+      "invoices": []
+    },
+    {
+      "id": "incomplete-png",
+      "cohort": "corrupt",
+      "layout": "truncated-header",
+      "path": "corrupt/incomplete.png",
+      "sha256": "02a3e298f1533f62558c58e4c70edcab9af5a50d62d925fd5390942020fb0fb8",
+      "invoices": []
+    }
+  ],
+  "pairs": [
+    {
+      "kind": "pdf-xlsx",
+      "left": "demo-pdf",
+      "right": "demo-ledger",
+      "differing_fields": [
+        "tax",
+        "total"
+      ]
+    },
+    {
+      "kind": "pdf-pdf",
+      "left": "demo-pdf",
+      "right": "demo-revision",
+      "differing_fields": [
+        "tax",
+        "total"
+      ]
+    },
+    {
+      "kind": "pdf-pdf",
+      "left": "demo-pdf",
+      "right": "demo-copy",
+      "differing_fields": []
+    }
+  ]
+}

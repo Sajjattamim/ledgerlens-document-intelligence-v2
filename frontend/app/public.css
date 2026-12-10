@@ -1,0 +1,315 @@
+.public-site {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.public-width {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 5vw, 80px);
+}
+.public-mast {
+  color: #f0f7f0;
+  background: var(--rail);
+}
+.public-bar,
+.public-bar nav,
+.hero-links,
+.public-foot {
+  display: flex;
+  align-items: center;
+}
+.public-bar {
+  min-height: 74px;
+  gap: 16px;
+  justify-content: space-between;
+}
+.public-bar .brand-mark {
+  margin-left: 0;
+}
+.public-bar nav {
+  gap: clamp(12px, 3vw, 30px);
+}
+.public-bar nav a,
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.public-bar nav a {
+  color: inherit;
+  text-decoration: none;
+}
+.public-bar nav a:hover,
+.hero-links a:not(.btn):hover {
+  text-decoration: underline;
+}
+.public-bar .mast-login {
+  border: 1px solid #89a99b;
+  padding-inline: 15px;
+  border-radius: 4px;
+}
+.public-bar a:focus-visible {
+  outline-color: #b2eec9;
+}
+.public-main {
+  flex: 1;
+  padding-block: 0;
+}
+.public-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
+  gap: clamp(36px, 6vw, 90px);
+  align-items: center;
+  padding-block: clamp(45px, 7vw, 96px);
+}
+.public-label {
+  font: 400 11px/1.6 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+.public-label .stitch {
+  margin-right: 5px;
+}
+.public-intro h1,
+.login-intro h1 {
+  font-size: clamp(46px, 5.3vw, 80px);
+  line-height: 1.03;
+  margin: 17px 0 20px;
+  text-wrap: balance;
+}
+.public-intro h1 em {
+  color: var(--accent-dark);
+  font-weight: inherit;
+}
+.public-lead {
+  font-size: clamp(17px, 1.5vw, 20px);
+  color: var(--muted);
+  max-width: 49ch;
+}
+.hero-links {
+  margin-top: 28px;
+  gap: 14px 22px;
+  flex-wrap: wrap;
+}
+.hero-links .btn {
+  min-height: 46px;
+  padding-inline: 17px;
+}
+.specimen {
+  margin: 0;
+  padding: clamp(14px, 2.2vw, 30px);
+  border: 1px solid #bdcdbd;
+  background: #e4ece1;
+}
+.specimen figcaption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+  color: #344e3e;
+  font: 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.specimen figcaption span:last-child {
+  margin-left: auto;
+}
+.specimen-paper {
+  background: #fffef8;
+  border: 1px solid #c2c8b9;
+  padding: clamp(16px, 2.3vw, 34px);
+  box-shadow: 3px 4px 0 #ccd8c9;
+}
+.specimen-paper h2 {
+  margin-block: 9px 18px;
+  font-size: clamp(24px, 2.3vw, 34px);
+}
+.sample-readings > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding-block: 14px;
+}
+.sample-readings dt {
+  font-weight: 600;
+}
+.sample-readings small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+.sample-readings dd {
+  font: 16px/1.4 var(--mono);
+}
+.sample-note {
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.sample-note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #784816;
+}
+.sample-caption {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.workflow {
+  border-top: 2px solid var(--rail);
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(28px, 7vw, 100px);
+  padding-block: clamp(28px, 4vw, 55px) clamp(48px, 6vw, 80px);
+}
+.workflow h2 {
+  font-size: clamp(32px, 3.6vw, 48px);
+  margin-block: 8px 21px;
+  line-height: 1.04;
+}
+.workflow-heading > p:not(.public-label) {
+  color: var(--muted);
+  font-size: 14px;
+}
+.format-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-width: 31ch;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.format-list li {
+  font: 11px/1.5 var(--mono);
+  border: 1px solid #bccabd;
+  padding: 2px 6px;
+}
+.workflow-steps {
+  list-style: none;
+  counter-reset: steps;
+  padding: 0;
+  margin: 0;
+}
+.workflow-steps li {
+  counter-increment: steps;
+  display: flex;
+  gap: 18px;
+  padding-block: 17px;
+  border-bottom: 1px solid var(--line);
+}
+.workflow-steps li:first-child {
+  padding-top: 0;
+}
+.workflow-steps li::before {
+  content: counter(steps, decimal-leading-zero);
+  font: 12px/2 var(--mono);
+  color: var(--accent);
+}
+.workflow-steps p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.login-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: clamp(34px, 7vw, 100px);
+  align-items: start;
+  padding-block: clamp(42px, 9vw, 120px);
+}
+.login-form {
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--rail);
+  background: var(--white);
+}
+.login-form fieldset {
+  display: grid;
+  gap: 15px;
+  margin-block: 16px;
+}
+.login-form input,
+.login-form button {
+  min-height: 46px;
+}
+.login-form .btn {
+  width: 100%;
+}
+.login-form .hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+.login-form .inline-error {
+  margin-bottom: 14px;
+}
+@media (max-width: 780px) {
+  .login-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .login-form {
+    width: min(100%, 460px);
+  }
+}
+.public-foot {
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 64px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.public-foot span:first-child {
+  font-weight: 650;
+  color: var(--ink);
+}
+@media (max-width: 780px) {
+  .public-hero,
+  .workflow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .public-intro {
+    max-width: 62ch;
+  }
+  .public-hero {
+    gap: 30px;
+  }
+  .specimen {
+    max-width: 600px;
+  }
+  .workflow {
+    gap: 24px;
+  }
+  .format-list {
+    max-width: none;
+  }
+}
+@media (max-width: 440px) {
+  .public-bar {
+    min-height: 65px;
+  }
+  .public-bar nav {
+    gap: 10px;
+  }
+  .public-bar nav a {
+    font-size: 13px;
+  }
+  .public-bar .mast-login {
+    padding-inline: 8px;
+  }
+  .public-bar .mast-login svg {
+    display: none;
+  }
+  .hero-links {
+    gap: 4px 16px;
+  }
+}

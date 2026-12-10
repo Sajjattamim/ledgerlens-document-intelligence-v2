@@ -1,0 +1,137 @@
+.ops-matrix {
+  margin-block: 1.5rem;
+}
+.ops-summary,
+.ops-jobs {
+  padding: 1rem 1.25rem;
+}
+.ops-summary {
+  display: grid;
+  gap: 0.3rem;
+}
+.ops-summary span,
+.ops-jobs > p,
+.ops-timeline {
+  color: var(--muted);
+}
+.ops-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ops-table {
+  font-variant-numeric: tabular-nums;
+}
+.ops-table td,
+.ops-table thead th:not(:first-child) {
+  text-align: end;
+}
+.ops-table caption,
+.ops-differences caption {
+  text-align: start;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+.ops-table tfoot {
+  font-weight: 600;
+  background: var(--soft);
+}
+.ops-jobs h3,
+.ops-candidate h3,
+.ops-run-history h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+}
+.ops-jobs > p + p {
+  margin-top: 0.35rem;
+}
+.ops-job-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.ops-job-list > li,
+.ops-run-card {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  overflow-wrap: anywhere;
+}
+.ops-job-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ops-job-list p,
+.ops-candidate p,
+.ops-run-card p {
+  margin-block: 0.25rem;
+}
+.ops-warning {
+  color: #743911;
+}
+.ops-matrix summary,
+.ops-candidate summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.25rem 0;
+}
+.ops-timeline {
+  padding-inline-start: 1.5rem;
+}
+.ops-candidate,
+.ops-run-history,
+.ops-submit-form {
+  margin-top: 1rem;
+}
+.ops-candidate,
+.ops-submit-form {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.ops-candidate,
+.ops-run-history,
+.ops-submit-form {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ops-differences {
+  table-layout: fixed;
+}
+.ops-differences td,
+.ops-differences th {
+  padding: 0.5rem;
+}
+.ops-fields > div {
+  padding-block: 0.35rem;
+  border-top: 1px solid var(--line);
+}
+.ops-fields dt {
+  font-weight: 600;
+}
+.ops-fields small {
+  display: block;
+  color: var(--muted);
+}
+.ops-candidate ul {
+  padding-inline-start: 1.25rem;
+}
+.ops-run-history .field {
+  margin-bottom: 0.5rem;
+}
+.ops-submit-form .btn {
+  margin-top: 0.5rem;
+}
+@media (max-width: 38rem) {
+  .ops-summary,
+  .ops-jobs {
+    padding: 0.8rem;
+  }
+  .ops-table th,
+  .ops-table td {
+    padding: 0.6rem;
+  }
+}

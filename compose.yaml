@@ -1,0 +1,146 @@
+# Existing volumes: see docs/compose-upgrade.md before starting this version.
+name: ledgerlens
+x-app: &app
+  build:
+    context: .
+    dockerfile: deploy/api.Dockerfile
+  image: ledgerlens-api:local
+  restart: unless-stopped
+  init: true
+  read_only: true
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  tmpfs: ['/tmp:rw,nosuid,nodev,noexec,size=256m']
+  mem_limit: 1800m
+  pids_limit: 160
+  environment: &appenv
+    LEDGERLENS_DATA: /data
+    LEDGERLENS_MODEL_DIR: /models
+    LEDGERLENS_USERS: /team/users.json
+    LEDGERLENS_REPORT: /app/reports/evaluation.json
+    OMP_THREAD_LIMIT: '1'
+  depends_on:
+    schema-init: {condition: service_completed_successfully}
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ledgerlens
+      POSTGRES_DB: ledgerlens
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, ledgerlens, -d, ledgerlens]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [dbnet]
+  db-provision:
+    <<: *app
+    restart: 'no'
+    environment: {PGHOST: db}
+    command: [python, /app/deploy/compose-db.py, provision]
+    volumes: ['./deploy/compose-db.py:/app/deploy/compose-db.py:ro']
+    secrets: [postgres_password, postgres_migrator_password, postgres_api.conf, postgres_worker.conf]
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [dbnet]
+  schema-init:
+    <<: *app
+    restart: 'no'
+    environment: {PGHOST: db}
+    command: [python, /app/deploy/compose-db.py, migrate]
+    volumes: ['./deploy/compose-db.py:/app/deploy/compose-db.py:ro']
+    secrets: [postgres_migrator_password]
+    depends_on:
+      db-provision: {condition: service_completed_successfully}
+    networks: [dbnet]
+  api:
+    <<: *app
+    environment:
+      <<: *appenv
+      DATABASE_URL: postgresql+psycopg://ledgerlens_api@db/ledgerlens
+      LEDGERLENS_COMPOSE_ROLE: ledgerlens_api
+      PGSERVICE: ledgerlens_api
+      PGSERVICEFILE: /run/secrets/postgres_api.conf
+      # Caddy rebuilds X-Forwarded-For/Proto from the incoming connection. Trust only its appnet peer.
+      FORWARDED_ALLOW_IPS: &caddy_ip 172.30.82.2
+      LEDGERLENS_INTEGRATION_ADMINS: ${LEDGERLENS_INTEGRATION_ADMINS:-}
+      LEDGERLENS_ORIGIN: ${LEDGERLENS_ORIGIN:-http://127.0.0.1:8080}
+    secrets: [postgres_api.conf]
+    volumes: [originals:/data, models:/models:ro, team:/team]
+    networks: [dbnet, appnet]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8200/health/ready',timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+  worker:
+    <<: *app
+    environment:
+      <<: *appenv
+      DATABASE_URL: postgresql+psycopg://ledgerlens_worker@db/ledgerlens
+      LEDGERLENS_COMPOSE_ROLE: ledgerlens_worker
+      PGSERVICE: ledgerlens_worker
+      PGSERVICEFILE: /run/secrets/postgres_worker.conf
+    secrets: [postgres_worker.conf]
+    command: [python, -m, ledgerlens.worker]
+    volumes: [originals:/data, models:/models:ro]
+    networks: [dbnet]
+  web:
+    build: {context: ., dockerfile: deploy/web.Dockerfile}
+    image: ledgerlens-web:local
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ['/tmp:rw,nosuid,nodev,noexec,size=64m']
+    networks: [appnet]
+  gateway:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      LEDGERLENS_SITE: ':8080'
+    ports: ['127.0.0.1:8080:8080']
+    volumes: ['./deploy/Caddyfile:/etc/caddy/Caddyfile:ro', caddydata:/data, caddyconfig:/config]
+    networks:
+      appnet: {ipv4_address: *caddy_ip}
+      edge: {}
+    depends_on:
+      api: {condition: service_healthy}
+      web: {condition: service_started}
+  model-setup:
+    profiles: [tools]
+    build: {context: ., dockerfile: deploy/api.Dockerfile}
+    image: ledgerlens-api:local
+    volumes: [models:/models]
+    entrypoint: [python, /app/scripts/fetch_search_model.py]
+    networks: [edge]
+volumes:
+  pgdata: {}
+  originals: {}
+  models: {}
+  team: {}
+  caddydata: {}
+  caddyconfig: {}
+networks:
+  dbnet: {internal: true}
+  appnet:
+    internal: true
+    ipam:
+      config:
+        # Caddy's trusted address must never be leased to a dynamic peer, even while Caddy is stopped.
+        - {subnet: 172.30.82.0/27, ip_range: 172.30.82.16/28, gateway: 172.30.82.1}
+  edge: {}
+secrets:
+  postgres_password:
+    file: ./var/secrets/postgres_password
+  postgres_migrator_password:
+    file: ./var/secrets/postgres_migrator_password
+  postgres_api.conf:
+    file: ./var/secrets/postgres_api.conf
+  postgres_worker.conf:
+    file: ./var/secrets/postgres_worker.conf
